@@ -71,15 +71,15 @@
   const $$ = (q, r = document) => [...r.querySelectorAll(q)];
   const entre = (n) => Math.min(1, Math.max(0, n));
 
-  // 1. Entrada: la palabra, el color y la pantalla cambian juntos
+  // 1. Entrada: el color y la pantalla cambian juntos
   const ent = document.querySelector('.entrada');
   if (ent) {
-    const imgs = $$('.vitrina img', ent), bs = $$('.paradas button:not(.pausa)', ent), rul = ent.querySelector('.ruleta__in');
-    const pausa = ent.querySelector('.pausa'), aviso = ent.querySelector('.ruleta');
+    const imgs = $$('.vitrina img', ent), bs = $$('.paradas button:not(.pausa)', ent);
+    const pausa = ent.querySelector('.pausa');
     let n = 0;
     const ir = (k) => {
       n = (k + bs.length) % bs.length;
-      ent.dataset.rol = n; rul.style.setProperty('--n', n);
+      ent.dataset.rol = n;
       imgs.forEach((m, i) => m.classList.toggle('ya', i === n));
       bs.forEach((b, i) => { b.classList.remove('va'); b.classList.toggle('ya', i < n); b.toggleAttribute('aria-current', i === n); });
       void bs[n].offsetWidth; bs[n].classList.add(quieto ? 'ya' : 'va');
@@ -99,30 +99,80 @@
   });
   cartas.forEach((c) => { c.querySelector('button').onclick = () => { const si = !c.classList.contains('abierta'); abrir(c, si); if (si) llevar(c); }; });
   const llevar = (c) => setTimeout(() => scrollTo({ top: c.getBoundingClientRect().top + scrollY - Math.max(20, (innerHeight - c.offsetHeight) / 2), behavior: quieto ? 'auto' : 'smooth' }), 780);
-  const porHash = () => { const c = cartas.find((x) => '#' + x.id === location.hash); if (c) { abrir(c, true); llevar(c); } };
+  const porHash = () => { const c = cartas.find((x) => '#' + x.id === location.hash); if (c) { if (c.hidden) filtrar(null); abrir(c, true); llevar(c); } };
   if (cartas.length) { abrir(cartas[0], true); addEventListener('hashchange', porHash); porHash(); }
   $$('a[href^="#p-"]').forEach((a) => a.addEventListener('click', () => { if (a.hash === location.hash) porHash(); }));
 
-  // 3. Línea de tiempo: el año corre y el tramo se llena con el scroll
-  const exp = document.querySelector('.experiencia'), hs = $$('.hito'), rs = $$('.regla button');
-  const anio = document.querySelector('.anio');
-  if (exp && !quieto) exp.classList.add('vivo');
-  rs.forEach((b, i) => { b.onclick = () => { const r = exp.getBoundingClientRect(), t = exp.offsetHeight - innerHeight; scrollTo({ top: r.top + scrollY + t * (i + 0.55) / hs.length, behavior: 'smooth' }); }; });
+  // 3. Temas: filtran los proyectos y abren el primero
+  const temas = document.querySelector('.temas'), chips = $$('.temas button'), cuenta = document.querySelector('.cuenta');
+  const filtrar = (t) => {
+    const aplica = () => {
+      let n = 0, primera = null;
+      cartas.forEach((c) => { const va = !t || c.dataset.temas.split(' ').includes(t); c.hidden = !va; if (va) { n++; primera = primera || c; } });
+      $$('.grupo').forEach((g) => { g.hidden = !g.querySelector('.carta:not([hidden])'); });
+      chips.forEach((b) => b.setAttribute('aria-pressed', b.dataset.tema === t));
+      temas.classList.toggle('elige', !!t);
+      if (t && primera) abrir(primera, true);
+      cuenta.textContent = t ? `${n} ${n === 1 ? 'proyecto' : 'proyectos'} de ${t}. Toca el tema otra vez para verlos todos.` : cuenta.dataset.todos;
+    };
+    if (quieto || !document.startViewTransition) return aplica();
+    cartas.forEach((c) => { c.style.viewTransitionName = c.id; });
+    document.startViewTransition(aplica).finished.finally(() => cartas.forEach((c) => { c.style.viewTransitionName = ''; }));
+  };
+  chips.forEach((b) => { b.onclick = () => filtrar(b.getAttribute('aria-pressed') === 'true' ? null : b.dataset.tema); });
+  if (temas) new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { temas.classList.add('ya'); setTimeout(() => temas.classList.add('lista'), 1200); o.disconnect(); } }, { rootMargin: '0px 0px -12% 0px' }).observe(temas);
 
-  const fin = document.querySelector('.cierre-n');
+  // 4. Cómo trabajo: el hilo se desenreda y cada paso aparece cuando le toca
+  const modo = document.querySelector('.modo'), pasos = $$('.tramo');
+  if (quieto) pasos.forEach((p) => p.classList.add('ya'));
+
+  // 5. Experiencia: el hilo de luz baja con el scroll y enciende cada etapa
+  const exp = document.querySelector('.experiencia'), cam = document.querySelector('.camino'), hs = $$('.hito');
+  const anio = document.querySelector('.anio'), luz = document.querySelector('.luz');
+  let tabla = [], largo = 0, ys = [];
+  const trazar = () => {
+    const H = cam.offsetHeight, chico = innerWidth < 900, cx = chico ? 20 : 48, am = chico ? 9 : 30;
+    ys = hs.map((h) => h.offsetTop + h.offsetParent.offsetTop * (h.offsetParent !== cam) + h.querySelector('.nudo').offsetTop + 11);
+    const pts = [[cx, 0]];
+    hs.forEach((h, i) => { const px = cx + (i % 2 ? am : -am); h.querySelector('.nudo').style.setProperty('--nx', px + 'px'); pts.push([px, ys[i]]); });
+    pts.push([cx, H]);
+    let d = `M${pts[0]}`;
+    for (let i = 1; i < pts.length; i++) { const [a, b] = pts[i - 1], [x, y] = pts[i], m = (y - b) / 2; d += `C${a} ${b + m} ${x} ${y - m} ${x} ${y}`; }
+    const [pb, pl] = $$('.hebra path'); pb.setAttribute('d', d); pl.setAttribute('d', d);
+    largo = pl.getTotalLength(); pl.style.strokeDasharray = largo;
+    tabla = Array.from({ length: 241 }, (_, i) => { const l = largo * i / 240, q = pl.getPointAtLength(l); return [l, q.x, q.y]; });
+    const g = document.getElementById('tinte'); g.setAttribute('y2', H);
+    g.innerHTML = hs.map((h, i) => `<stop offset="${ys[i] / H}" stop-color="${getComputedStyle(h).getPropertyValue('--tono')}"/>`).join('');
+  };
+  if (exp) {
+    hs.forEach((h) => $$('.mini', h).forEach((m, i) => m.style.setProperty('--k', i % 3)));
+    if (!quieto) exp.classList.add('vivo'); else hs.forEach((h) => h.classList.add('on'));
+    trazar(); new ResizeObserver(() => { trazar(); pintar(); }).observe(cam);
+  }
+
   const billes = $$('.billetera').map((b) => [b, $$('.carta', b)]);
   const pintar = () => {
     const vh = innerHeight;
-    if (fin) document.body.classList.toggle('noche', fin.getBoundingClientRect().top < vh * 0.62);
+    if (exp) document.body.classList.toggle('noche', exp.getBoundingClientRect().top < vh * 0.55);
     if (quieto) return;
     billes.forEach(([b, cs]) => { const p = entre((vh - b.getBoundingClientRect().top) / (vh * 0.75)); cs.forEach((c, i) => c.style.setProperty('--y', ((1 - p) * (i + 1) * 46).toFixed(1))); });
+    if (modo) {
+      const lista = modo.querySelector('.tramos'), chico = innerWidth < 900, r = lista.getBoundingClientRect();
+      const p = chico ? entre((vh * 0.72 - r.top) / r.height) ** 0.5 : entre((vh * 1.02 - r.top) / (vh * 0.3));
+      modo.style.setProperty('--p', p.toFixed(4));
+      pasos.forEach((s, i) => s.classList.toggle('ya', chico ? s.getBoundingClientRect().top < vh * 0.82 : p > 0.1 + i * 0.22));
+    }
     if (exp) {
-      const t = exp.offsetHeight - vh, p = entre(-exp.getBoundingClientRect().top / t) * hs.length;
-      const k = Math.min(hs.length - 1, Math.floor(p)), d = entre((p - k) * 1.35);
-      hs.forEach((h, i) => { h.classList.toggle('ahora', i === k); h.classList.toggle('antes', i < k); });
-      rs.forEach((b, i) => { b.classList.toggle('ahora', i === k); b.querySelector('i').style.setProperty('--ll', i < k ? 1 : i === k ? Math.max(d, 0.04).toFixed(3) : 0); });
-      const a = +hs[k].dataset.de, z = +hs[k].dataset.a;
-      anio.textContent = Math.round(a + (z - a) * d);
+      const meta = vh * 0.55 - cam.getBoundingClientRect().top, H = cam.offsetHeight;
+      const y = Math.min(H, Math.max(0, meta));
+      let i = tabla.findIndex((q) => q[2] >= y); if (i < 1) i = y <= 0 ? 1 : tabla.length - 1;
+      const [l0, x0, y0] = tabla[i - 1], [l1, x1, y1] = tabla[i], f = entre((y - y0) / (y1 - y0 || 1)), l = l0 + (l1 - l0) * f;
+      $$('.hebra__l')[0].style.strokeDashoffset = largo - l;
+      luz.style.transform = `translate(${x0 + (x1 - x0) * f}px,${y}px)`; luz.classList.toggle('on', meta > 0 && meta < H);
+      let k = 0; hs.forEach((h, n) => { const on = y >= ys[n] - 6; h.classList.toggle('on', on); if (on) k = n; });
+      exp.style.setProperty('--luz', getComputedStyle(hs[k]).getPropertyValue('--tono'));
+      const a = +hs[k].dataset.a, z = hs[k + 1] ? +hs[k + 1].dataset.a : +hs[k].dataset.de, fin = ys[k + 1] || H;
+      anio.textContent = Math.round(a + (z - a) * entre((y - ys[k]) / (fin - ys[k])));
     }
   };
   let pedido = 0;
