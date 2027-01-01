@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mariela Wtf, Senior Product Designer</title>
+<meta name="claude:search" content="Portafolio de diseño de producto: entrada animada, proyectos en una billetera de tarjetas que se abren, experiencia como línea de tiempo que avanza con el scroll y una página de caso sobre pagos en una app de seguros. Fondo neutro, colores planos y pantallas ilustrativas.">
+<meta name="description" content="Portafolio de producto digital en seguros, banca y pensiones.">
+<meta name="theme-color" content="#DAD7D0">
+<link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="top">
+  <strong><a href="index.html">Mariela Wtf</a></strong>
+  <nav aria-label="Principal"><a href="#proyectos">Proyectos</a><a href="#experiencia">Experiencia</a><a href="#contacto">Contacto</a></nav>
+</header>
+<main id="contenido">
+<section class="entrada" data-rol="0">
+  <div class="entrada__x">
+    <h1><span>Convierto dudas</span> <span>en decisiones</span></h1>
+    <p class="rol">Soy <strong>Senior Product Designer</strong> y mi experiencia involucra
+      <span class="ruleta" aria-hidden="true"><span class="ruleta__in"><span style="--c:var(--k-pagos);--t:var(--x-pagos)">pagos</span><span style="--c:var(--k-beneficios);--t:var(--x-beneficios)">beneficios</span><span style="--c:var(--k-venta);--t:var(--x-venta)">ahorro</span><span style="--c:var(--k-retiro);--t:var(--x-retiro)">pensiones</span><span style="--c:var(--k-sistema);--t:var(--x-sistema)">seguros</span></span></span><span class="oculto">pagos, beneficios, ahorro, pensiones y seguros.</span></p>
+    <div class="paradas" role="group" aria-label="Temas de mi experiencia"><button type="button" aria-label="Ver pagos"><i></i></button><button type="button" aria-label="Ver beneficios"><i></i></button><button type="button" aria-label="Ver ahorro"><i></i></button><button type="button" aria-label="Ver pensiones"><i></i></button><button type="button" aria-label="Ver seguros"><i></i></button><button type="button" class="pausa" aria-label="Pausar la animación"><span></span></button></div>
+  </div>
+  <div class="vitrina"><div class="tel" role="img" aria-label="Pantallas ilustrativas de una app de seguros"><img src="img/pagos-recibido.webp" width="1010" height="2000" alt=""><img src="img/beneficios.webp" width="1010" height="2000" alt=""><img src="img/ahorro.webp" width="1010" height="2000" alt=""><img src="img/retiro.webp" width="1010" height="2000" alt=""><img src="img/cobertura-activa.webp" width="1010" height="2000" alt=""></div></div>
+</section>
+
+<section class="proyectos" id="proyectos">
+  <div class="tit"><h2 data-sube>Proyectos en los que he trabajado</h2><p data-sube style="--i:1">9 proyectos en tres empresas. Abre cualquiera para ver el problema, la decisión y el resultado.</p></div>
+  <!-- PROYECTOS. Para agregar uno: copia un <article class="carta"> dentro de su empresa y cambia textos, color e imagen. -->
+    <section class="grupo" aria-label="Pacífico Seguros">
+      <div class="grupo__h"><h3>Pacífico Seguros</h3><p>2022 a 2026</p></div>
+      <div class="billetera">
+      <article class="carta" id="p-pagos" style="--c:var(--k-pagos);--t:var(--x-pagos);--i:0">
+        <h4><button type="button" aria-expanded="false" aria-controls="d-pagos"><span class="carta__n">Pagos en la app</span><span class="carta__t">App</span><span class="mas" aria-hidden="true"></span></button></h4>
+        <div class="carta__d" id="d-pagos"><div><div class="carta__in">
+          <div class="carta__x">
+            <p class="carta__q">¿Sigo cubierto?</p>
+            <dl><div><dt>Problema</dt><dd>Después de cobrar, la app se quedaba callada.</dd></div><div><dt>Decisión</dt><dd>Responder primero por la cobertura y después por el trámite.</dd></div><div><dt>Resultado</dt><dd>Seis mejoras implementadas.</dd></div></dl>
+            <a class="leer" href="caso-pagos.html">Leer el caso completo<svg class="flecha" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h16M12.500 4.500L19 11l-6.500 6.500"/></svg></a>
+          </div>
+          <div class="tel viaja"><img src="img/cobertura-activa.webp" width="1010" height="2000" alt="Pantalla ilustrativa: Pagos en la app" loading="lazy"></div>
+        </div></div></div>
+      </article>
+      <article class="carta" id="p-beneficios" style="--c:var(--k-beneficios);--t:var(--x-beneficios);--i:1">
+        <h4><button type="button" aria-expanded="false" aria-controls="d-beneficios"><span class="carta__n">Programa de beneficios</span><span class="carta__t">App</span><span class="mas" aria-hidden="true"></span></button></h4>
+        <div class="carta__d" id="d-beneficios"><div><div class="carta__in">
+          <div class="carta__x">
+            <p class="carta__q">¿Qué tengo incluido?</p>
+            <dl><div><dt>Problema</dt><dd>La gente mezclaba lo que su seguro ya cubre con los descuentos.</dd></div><div><dt>Decisión</dt><dd>Separar dos problemas: encontrar el beneficio y entender su valor.</dd></div><div><dt>Resultado</dt><dd>Cuatro arquetipos y un roadmap priorizado.</dd></div></dl>
+            
+          </div>
+          <div class="tel"><img src="img/beneficios.webp" width="1010" height="2000" alt="Pantalla ilustrativa: Programa de beneficios" loading="lazy"></div>
+        </div></div></div>
+      </article>
+      <article class="carta" id="p-venta" style="--c:var(--k-venta);--t:var(--x-venta);--i:2">
+        <h4><button type="button" aria-expanded="false" aria-controls="d-venta"><span class="carta__n">Venta de un seguro de vida</span><span class="carta__t">Web</span><span class="mas" aria-hidden="true"></span></button></h4>
+        <div class="carta__d" id="d-venta"><div><div class="carta__in">
+          <div class="carta__x">
+            <p class="carta__q">¿Para qué ahorro?</p>
+            <dl><div><dt>Problema</dt><dd>El mensaje era genérico y no hablaba de las metas de cada persona.</dd></div><div><dt>Decisión</dt><dd>Probar cuatro metas de ahorro antes de diseñar la página.</dd></div><div><dt>Resultado</dt><dd>Una landing en producción que generó contrataciones.</dd></div></dl>
+            
+          </div>
+          <div class="tel"><img src="img/ahorro.webp" width="1010" height="2000" alt="Pantalla ilustrativa: Venta de un seguro de vida" loading="lazy"></div>
+        </div></div></div>
+      </article>
+      <article class="carta" id="p-corredores" style="--c:var(--k-corredores);--t:var(--x-corredores);--i:3">
+        <h4><button type="button" aria-expanded="false" aria-controls="d-corredores"><span class="carta__n">Portal de corredores</span><span class="carta__t">Web</span><span class="mas" aria-hidden="true"></span></button></h4>
+        <div class="carta__d" id="d-corredores"><div><div class="carta__in">
+          <div class="carta__x">
+            <p class="carta__q">¿Cuánto tengo por cobrar?</p>
+            <dl><div><dt>Problema</dt><dd>Los corredores llevaban sus cuentas en archivos de Excel.</dd></div><div><dt>Decisión</dt><dd>Diseñar con ellos, en un taller, un estado de cuenta y un módulo de incentivos.</dd></div><div><dt>Resultado</dt><dd>El estado de cuenta se lanzó y los corredores lo usaron.</dd></div></dl>
+            
+          </div>
+          <div class="web"><img src="img/corredores.webp" width="1696" height="1176" alt="Pantalla ilustrativa: Portal de corredores" loading="lazy"></div>
+        </div></div></div>
+      </article>
+      <article class="carta" id="p-sistema" style="--c:var(--k-sistema);--t:var(--x-sistema);--i:4">
+        <h4><button type="button" aria-expanded="false" aria-controls="d-sistema"><span class="carta__n">Sistema de diseño</span><span class="carta__t">Componentes</span><span class="mas" aria-hidden="true"></span></button></h4>
+        <div class="carta__d" id="d-sistema"><div><div class="carta__in">
+          <div class="carta__x">
+            <p class="carta__q">¿Esto se puede reutilizar?</p>
+            <dl><div><dt>Problema</dt><dd>Cada seguro tenía particularidades y pedía soluciones propias.</dd></div><div><dt>Decisión</dt><dd>Convertir lo que funcionó en los experimentos en piezas reutilizables.</dd></div><div><dt>Resultado</dt><dd>Nuevos componentes de venta en la biblioteca.</dd></div></dl>
+            
+          </div>
+          <div class="web"><img src="img/sistema.webp" width="1696" height="1176" alt="Pantalla ilustrativa: Sistema de diseño" loading="lazy"></div>
+        </div></div></div>
+      </article>
+      </div>
+    </section>
+    <section class="grupo" aria-label="Interbank">
+      <div class="grupo__h"><h3>Interbank</h3><p>2021 a 2022</p></div>
+      <div class="billetera">
+      <article class="carta" id="p-interbank" style="--c:var(--k-interbank);--t:var(--x-interbank);--i:0">
+        <h4><button type="button" aria-expanded="false" aria-controls="d-interbank"><span class="carta__n">Productos en Interbank.pe</span><span class="carta__t">Web</span><span class="mas" aria-hidden="true"></span></button></h4>
+        <div class="carta__d" id="d-interbank"><div><div class="carta__in">
+          <div class="carta__x">
+            <p class="carta__q">¿Cuál me conviene?</p>
+            <dl><div><dt>Problema</dt><dd>Costaba entender y diferenciar los productos financieros.</dd></div><div><dt>Decisión</dt><dd>Diseñar comparadores y probar mensajes por segmento junto a Growth.</dd></div><div><dt>Resultado</dt><dd>Evidencia para elegir qué patrones adoptar.</dd></div></dl>
+            
+          </div>
+          <div class="web"><img src="img/comparador.webp" width="1696" height="1176" alt="Pantalla ilustrativa: Productos en Interbank.pe" loading="lazy"></div>
+        </div></div></div>
+      </article>
+      </div>
+    </section>
+    <section class="grupo" aria-label="Prima AFP">
+      <div class="grupo__h"><h3>Prima AFP</h3><p>2019 a 2021</p></div>
+      <div class="billetera">
+      <article class="carta" id="p-aportes" style="--c:var(--k-aportes);--t:var(--x-aportes);--i:0">
+        <h4><button type="button" aria-expanded="false" aria-controls="d-aportes"><span class="carta__n">Aportes voluntarios</span><span class="carta__t">Web</span><span class="mas" aria-hidden="true"></span></button></h4>
+        <div class="carta__d" id="d-aportes"><div><div class="carta__in">
+          <div class="carta__x">
+            <p class="carta__q">¿Cuánto quiero arriesgar?</p>
+            <dl><div><dt>Problema</dt><dd>Pocos conocían el riesgo y la rentabilidad de cada fondo.</dd></div><div><dt>Decisión</dt><dd>Poner los fondos lado a lado y simplificar el aporte.</dd></div><div><dt>Resultado</dt><dd>Comparadores y flujos en producción.</dd></div></dl>
+            
+          </div>
+          <div class="tel"><img src="img/fondos.webp" width="1010" height="2000" alt="Pantalla ilustrativa: Aportes voluntarios" loading="lazy"></div>
+        </div></div></div>
+      </article>
+      <article class="carta" id="p-retiro" style="--c:var(--k-retiro);--t:var(--x-retiro);--i:1">
+        <h4><button type="button" aria-expanded="false" aria-controls="d-retiro"><span class="carta__n">Retiro del fondo</span><span class="carta__t">Trámite</span><span class="mas" aria-hidden="true"></span></button></h4>
+        <div class="carta__d" id="d-retiro"><div><div class="carta__in">
+          <div class="carta__x">
+            <p class="carta__q">¿En qué va mi trámite?</p>
+            <dl><div><dt>Problema</dt><dd>Un trámite complejo tenía que hacerse a distancia, en plena pandemia.</dd></div><div><dt>Decisión</dt><dd>Unir el trabajo del asesor con los avisos al afiliado.</dd></div><div><dt>Resultado</dt><dd>Una etapa del trámite digitalizada y con seguimiento.</dd></div></dl>
+            
+          </div>
+          <div class="tel"><img src="img/retiro.webp" width="1010" height="2000" alt="Pantalla ilustrativa: Retiro del fondo" loading="lazy"></div>
+        </div></div></div>
+      </article>
+      <article class="carta" id="p-flexible" style="--c:var(--k-flexible);--t:var(--x-flexible);--i:2">
+        <h4><button type="button" aria-expanded="false" aria-controls="d-flexible"><span class="carta__n">Plan Flexible</span><span class="carta__t">Web</span><span class="mas" aria-hidden="true"></span></button></h4>
+        <div class="carta__d" id="d-flexible"><div><div class="carta__in">
+          <div class="carta__x">
+            <p class="carta__q">¿Cómo recibo mi dinero?</p>
+            <dl><div><dt>Problema</dt><dd>La desconfianza frenaba la decisión después de jubilarse.</dd></div><div><dt>Decisión</dt><dd>Explicar el plan con pruebas rápidas y entrevistas a asesoras.</dd></div><div><dt>Resultado</dt><dd>Página de producto y material para agencias.</dd></div></dl>
+            
+          </div>
+          <div class="tel"><img src="img/plan-flexible.webp" width="1010" height="2000" alt="Pantalla ilustrativa: Plan Flexible" loading="lazy"></div>
+        </div></div></div>
+      </article>
+      </div>
+    </section>
+</section>
+
+<section class="experiencia" id="experiencia">
+  <div class="linea">
+    <div class="tit"><h2>Experiencia</h2></div>
+    <p class="anio" aria-hidden="true">2013</p>
+    <ol class="hitos">
+      <li class="hito" data-de="2013" data-a="2016"><p class="hito__f">2013 a 2016</p><h3>Beterlaif y Nidos de Lima</h3><p class="hito__r">Diseño gráfico y editorial</p><p class="hito__d">Marca, página y detalle. De aquí viene el ojo.</p></li>
+      <li class="hito" data-de="2016" data-a="2018"><p class="hito__f">2016 a 2018</p><h3>NorthSouth Studios</h3><p class="hito__r">UX/UI y diseño gráfico</p><p class="hito__d">Apps para iOS y Android y material educativo, junto a diseñadores instruccionales.</p></li>
+      <li class="hito" data-de="2019" data-a="2019"><p class="hito__f">2019</p><h3>Caleidos Media</h3><p class="hito__r">UX/UI</p><p class="hito__d">Interfaces y guías de estilo para universidades y empresas.</p></li>
+      <li class="hito" data-de="2019" data-a="2021"><p class="hito__f">2019 a 2021</p><h3>Prima AFP</h3><p class="hito__r">UI Designer</p><p class="hito__d">Ahorro y trámites de jubilación que pasaron a digital.</p><p class="hito__p"><a href="#p-aportes" style="--c:var(--k-aportes);--t:var(--x-aportes)">Aportes voluntarios</a><a href="#p-retiro" style="--c:var(--k-retiro);--t:var(--x-retiro)">Retiro del fondo</a><a href="#p-flexible" style="--c:var(--k-flexible);--t:var(--x-flexible)">Plan Flexible</a></p></li>
+      <li class="hito" data-de="2021" data-a="2022"><p class="hito__f">2021 a 2022</p><h3>Interbank</h3><p class="hito__r">UI/UX Designer</p><p class="hito__d">Experimentos con Growth y entrevistas a clientes.</p><p class="hito__p"><a href="#p-interbank" style="--c:var(--k-interbank);--t:var(--x-interbank)">Productos en Interbank.pe</a></p></li>
+      <li class="hito" data-de="2022" data-a="2026"><p class="hito__f">2022 a 2026</p><h3>Pacífico Seguros</h3><p class="hito__r">Senior Product Designer</p><p class="hito__d">Estrategia, investigación y diseño para la app y la venta digital.</p><p class="hito__p"><a href="#p-pagos" style="--c:var(--k-pagos);--t:var(--x-pagos)">Pagos en la app</a><a href="#p-beneficios" style="--c:var(--k-beneficios);--t:var(--x-beneficios)">Programa de beneficios</a><a href="#p-venta" style="--c:var(--k-venta);--t:var(--x-venta)">Venta de un seguro de vida</a><a href="#p-corredores" style="--c:var(--k-corredores);--t:var(--x-corredores)">Portal de corredores</a><a href="#p-sistema" style="--c:var(--k-sistema);--t:var(--x-sistema)">Sistema de diseño</a></p></li>
+    </ol>
+    <div class="regla" role="group" aria-label="Ir a una etapa"><button type="button" style="--de:0;--an:3" aria-label="Beterlaif y Nidos de Lima"><i></i><span>Beterlaif y Nidos de Lima</span></button><button type="button" style="--de:3;--an:2.9" aria-label="NorthSouth Studios"><i></i><span>NorthSouth Studios</span></button><button type="button" style="--de:6;--an:0.8" aria-label="Caleidos Media"><i></i><span>Caleidos Media</span></button><button type="button" style="--de:6.9;--an:1.7" aria-label="Prima AFP"><i></i><span>Prima AFP</span></button><button type="button" style="--de:8.7;--an:1" aria-label="Interbank"><i></i><span>Interbank</span></button><button type="button" style="--de:9.8;--an:4" aria-label="Pacífico Seguros"><i></i><span>Pacífico Seguros</span></button><span class="regla__f">2013</span><span class="regla__f">2026</span></div>
+  </div>
+</section>
+
+<section class="cierre-n" id="contacto">
+  <h2 data-palabras>Lo difícil no es la pantalla. Es ponerse de acuerdo.</h2>
+  <div class="tres">
+    <div data-sube><h3>Empezamos por la duda</h3><p>Antes de diseñar, acordamos qué pregunta estamos resolviendo.</p></div>
+    <div data-sube style="--i:1"><h3>Ves los límites temprano</h3><p>Pongo impacto y factibilidad sobre la mesa, y digo qué queda fuera.</p></div>
+    <div data-sube style="--i:2"><h3>Lo delicado se escribe en equipo</h3><p>Si una frase compromete al negocio, la escribo con el negocio.</p></div>
+  </div>
+  <div class="hablemos" data-sube><p>¿Qué duda tiene tu producto?</p><a class="boton boton--claro" href="mailto:correo@ejemplo.com">correo@ejemplo.com<svg class="flecha" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h16M12.500 4.500L19 11l-6.500 6.500"/></svg></a></div>
+  <p class="nota">Las pantallas son propuestas ilustrativas con datos ficticios. Por confidencialidad, cuento la dirección de los resultados y no las cifras.</p>
+</section>
+</main>
+<script src="script.js" defer></script>
+</body>
+</html>
