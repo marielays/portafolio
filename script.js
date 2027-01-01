@@ -75,15 +75,14 @@
   const rec = document.querySelector('.rec');
   if (rec && !quieto) {
     const bento = rec.querySelector('.trio'), cajas = $$('.caja', rec);
-    const ve = [0, 0, 0, 0, 0, 0, 0, 0, 0]; let va = false;
+    let ve = [], va = false;
     const meta = () => {
       const y = bento.getBoundingClientRect().top, v = innerHeight, r = [];
-      cajas.forEach((c, i) => { const t = (v - y - c.offsetTop - c.offsetLeft / innerWidth * 90) / v; r.push(entre(t / (i === 3 ? .07 : .36)), entre(t / .75)); });
-      r.push(entre((v - y) / (v * .95))); return r;
+      cajas.forEach((c, i) => { const t = (v - y - c.offsetTop - c.offsetLeft / innerWidth * 90) / v; r.push(entre(t / .36), entre(t / .75)); });
+      return r;
     };
     const pinta = () => {
       cajas.forEach((c, i) => { c.style.setProperty('--a', ve[i * 2].toFixed(4)); c.style.setProperty('--b', ve[i * 2 + 1].toFixed(4)); });
-      rec.style.setProperty('--h', ve[8].toFixed(4));
     };
     const sigue = () => {
       let falta = false; const m = meta();
@@ -92,7 +91,7 @@
     };
     const pedirR = () => { if (!va) { va = true; requestAnimationFrame(sigue); } };
     addEventListener('scroll', pedirR, { passive: true }); addEventListener('resize', pedirR);
-    meta().forEach((x, i) => { ve[i] = x; }); pinta();
+    ve = meta(); pinta();
   }
 
   // 2. Billetera: solo un proyecto abierto a la vez
