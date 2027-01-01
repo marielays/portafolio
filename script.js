@@ -71,24 +71,19 @@
   const $$ = (q, r = document) => [...r.querySelectorAll(q)];
   const entre = (n) => Math.min(1, Math.max(0, n));
 
-  // 1. Entrada: el color y la pantalla cambian juntos
-  const ent = document.querySelector('.entrada');
-  if (ent) {
-    const imgs = $$('.vitrina img', ent), bs = $$('.paradas button:not(.pausa)', ent);
-    const pausa = ent.querySelector('.pausa');
-    let n = 0;
-    const ir = (k) => {
-      n = (k + bs.length) % bs.length;
-      ent.dataset.rol = n;
-      imgs.forEach((m, i) => m.classList.toggle('ya', i === n));
-      bs.forEach((b, i) => { b.classList.remove('va'); b.classList.toggle('ya', i < n); b.toggleAttribute('aria-current', i === n); });
-      void bs[n].offsetWidth; bs[n].classList.add(quieto ? 'ya' : 'va');
+  // 1. Los tres más recientes: primero la palabra, después los teléfonos uno por uno
+  const esc = document.querySelector('.rec');
+  if (esc && !quieto) {
+    const lis = $$('li', esc), suave = (n) => 1 - Math.pow(1 - entre(n), 3);
+    let espera = 0;
+    const mover = () => {
+      espera = 0;
+      const t = (innerHeight - esc.getBoundingClientRect().top) / innerHeight;
+      esc.style.setProperty('--w', suave((t - .3) / .45).toFixed(3));
+      [1, 0, 2].forEach((c, o) => lis[c].style.setProperty('--a', suave((t - .68 - o * .12) / .6).toFixed(3)));
     };
-    const parar = (p) => { ent.classList.toggle('quieta', p); pausa.setAttribute('aria-label', p ? 'Reanudar la animación' : 'Pausar la animación'); };
-    bs.forEach((b, i) => { b.onclick = () => ir(i); b.addEventListener('animationend', () => ir(n + 1)); });
-    pausa.onclick = () => parar(!ent.classList.contains('quieta'));
-    if (quieto) pausa.hidden = true;
-    ir(0);
+    const pedirE = () => { if (!espera) espera = requestAnimationFrame(mover); };
+    addEventListener('scroll', pedirE, { passive: true }); addEventListener('resize', pedirE); mover();
   }
 
   // 2. Billetera: solo un proyecto abierto a la vez
