@@ -71,14 +71,14 @@
   const $$ = (q, r = document) => [...r.querySelectorAll(q)];
   const entre = (n) => Math.min(1, Math.max(0, n));
 
-  // 1. Bento de recientes: todo sigue al scroll con inercia, sin saltos
+  // 1. Recientes: todo sigue al scroll con inercia, sin saltos
   const rec = document.querySelector('.rec');
   if (rec && !quieto) {
-    const bento = rec.querySelector('.bento'), cajas = $$('.caja', rec);
+    const bento = rec.querySelector('.trio'), cajas = $$('.caja', rec);
     const ve = [0, 0, 0, 0, 0, 0, 0, 0, 0]; let va = false;
     const meta = () => {
       const y = bento.getBoundingClientRect().top, v = innerHeight, r = [];
-      cajas.forEach((c, i) => { const t = (v - y - c.offsetTop - c.offsetLeft / innerWidth * 90) / v; r.push(entre(t / .42), entre(t / .9)); });
+      cajas.forEach((c, i) => { const t = (v - y - c.offsetTop - c.offsetLeft / innerWidth * 90) / v; r.push(entre(t / (i === 3 ? .07 : .36)), entre(t / .75)); });
       r.push(entre((v - y) / (v * .95))); return r;
     };
     const pinta = () => {
