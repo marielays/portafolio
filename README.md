@@ -5,7 +5,7 @@ Sitio estático: no hay que instalar ni compilar nada.
 | Quiero cambiar | Archivo |
 |---|---|
 | Textos de la portada | `index.html` |
-| El caso de pagos | `caso-pagos.html` |
+| La página de cada proyecto | `caso-pagos.html`, `caso-beneficios.html`, etc. |
 | Colores | las primeras líneas de `styles.css` |
 | Imágenes | carpeta `img/` (mismo nombre = se reemplaza) |
 | Animaciones | `script.js` |
@@ -13,7 +13,7 @@ Sitio estático: no hay que instalar ni compilar nada.
 ## Agregar un proyecto
 
 1. En `index.html`, copia un bloque `<article class="carta">` dentro de su empresa y cambia textos, temas (`data-temas`) e imagen. Su color se define en `styles.css`, en la lista «Colores por proyecto».
-2. Duplica `caso-pagos.html`, ponle otro nombre y enlázalo desde ese bloque.
+2. Duplica `caso-beneficios.html`, ponle otro nombre y enlázalo desde ese bloque.
 
 ## Antes de publicar
 
